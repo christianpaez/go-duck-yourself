@@ -1,6 +1,7 @@
 require 'rack'
+use Rack::CommonLogger
 
-files = Rack::Files.new('public')
+files = Rack::Directory.new('public')
 
 app = lambda do |env|
   if env['PATH_INFO'] == '/health'
