@@ -6,7 +6,7 @@ A Go intro for Rubyists.
 
 Topics:
 - Basic Classes vs Structs [x]
-- Basic file server with basic auth []
+- Basic file server with basic auth [x]
 - Benchmarking
 - testing:
    minitest vs native go - http needs library(rack-test), go has native solution for this
