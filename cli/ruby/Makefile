@@ -1,0 +1,2 @@
+run:
+	ruby cli.rb
