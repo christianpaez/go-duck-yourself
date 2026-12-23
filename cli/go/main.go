@@ -5,11 +5,24 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/signal"
 	"strconv"
 	"strings"
+	"syscall"
+	"time"
 )
 
 func main() {
+	signals := make(chan os.Signal, 1)
+	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
+	defer signal.Stop(signals)
+
+	go func() {
+		<-signals
+		fmt.Println("Interrupted by user, exiting...")
+		os.Exit(130)
+	}()
+
 	verbose := flag.Bool("verbose", false, "Enable verbose output")
 	help := flag.Bool("help", false, "Show help")
 
@@ -50,7 +63,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Printf("Hello %v\n", fmt.Sprintf("%v%v", strings.ToUpper(name[:1]), name[1:]))
+	fmt.Printf("Hello %s\n", strings.ToUpper(name[:1])+name[1:])
 
 	fmt.Println("\nMultiple choice")
 	choices := []string{"Ruby", "Golang", "Lua", "Clang"}
@@ -73,4 +86,26 @@ func main() {
 	}
 
 	fmt.Printf("Selection -> %s\n", choices[selection-1])
+
+	fmt.Println("\nConfirmation")
+
+	fmt.Println("Do you want to continue(y/n)?:")
+
+	if !scanner.Scan() {
+		fmt.Println("Failed to read input, exiting...")
+		os.Exit(1)
+	}
+
+	answer := strings.ToLower(strings.TrimSpace(scanner.Text()))
+
+	if answer == "y" || answer == "yes" {
+		for i := 0; i <= 10; i++ {
+			fmt.Printf("\rProgress: %d%%", (i * 10))
+			time.Sleep(300 * time.Millisecond)
+		}
+		fmt.Println("\nFinished")
+	} else {
+		fmt.Println("Exiting...")
+		os.Exit(1)
+	}
 }
