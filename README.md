@@ -13,7 +13,6 @@ Topics:
 - package management [x]
 - concurrency/parallelism
 - cli development [x]
-- external libs(websocket example)
 - mutexes(caching example)
 - duck typing vs reflection(JSON formatter from DB query example)
 - File handling primitives(Ephemeral storage example)
