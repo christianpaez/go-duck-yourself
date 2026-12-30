@@ -7,12 +7,12 @@ A Go intro for Rubyists.
 Topics:
 - Basic Classes vs Structs [x]
 - Basic file server with basic auth [x]
-- Benchmarking
+- Benchmarking [x]
 - testing:
    minitest vs native go - http needs library(rack-test), go has native solution for this
-- package management
+- package management [x]
 - concurrency/parallelism
-- cli development
+- cli development [x]
 - external libs(websocket example)
 - mutexes(caching example)
 - duck typing vs reflection(JSON formatter from DB query example)
